@@ -32,6 +32,15 @@ subtema_id,subtema,definisi,anggota_subtopik
 - anggota_subtopik: semua sub-topik anggota, disalin persis, dipisah titik koma (;)
 
 Tampilkan hanya CSV, tanpa penjelasan tambahan.
+
+CATATAN REVIEW (dari hasil percobaan sebelumnya, perhatikan saat mengelompokkan):
+1. Jangan menggabungkan sub-topik yang hanya mirip kata tetapi beda makna. Contoh: "kejelasan deskripsi pekerjaan / struktur organisasi" (kejelasan di level peran) berbeda dengan "keputusan manajemen / arah perusahaan" (keputusan dan arah dari manajemen puncak).
+2. Sub-topik tentang siapa yang berwenang memutuskan atau seberapa tinggi sebuah keputusan harus naik (misalnya "pendelegasian wewenang") dikelompokkan berdasarkan isinya, bukan karena mengandung kata "kejelasan".
+3. "kesesuaian ekspektasi kerja" jangan dimasukkan ke sub-tema kejelasan peran kecuali contoh kutipannya memang membahas kejelasan tugas. Cek contoh_kutipan sebelum menentukan.
+4. Pisahkan pertimbangan PRIBADI peserta (misalnya kedekatan dengan orang tua, sulit mencari kerja, pertimbangan usia) dari hal yang berkaitan dengan perusahaan atau pekerjaan. Pertimbangan pribadi boleh menjadi sub-tema sendiri walaupun kecil.
+5. Jangan membuat sub-tema campuran yang hanya disatukan oleh kata umum seperti "motivasi" atau "tujuan". Kalau contoh kutipan menunjukkan penyebab yang berbeda (misalnya kurang apresiasi, kurang dukungan atasan, sudah mentok jenjang), kelompokkan sub-topik tersebut sesuai penyebabnya.
+6. Definisi sub-tema menjelaskan TOPIK secara netral, tanpa kata yang mengandung penilaian atau perasaan seperti "dirasakan", "keluhan", atau "kurang". Contoh: tulis "tuntutan kerja: beban, tekanan, lembur", bukan "tekanan yang dirasakan".
+
 ```
 
 ## Contoh baris (hanya ilustrasi format)

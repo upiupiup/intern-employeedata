@@ -43,6 +43,3 @@ Tampilkan hanya CSV, tanpa penjelasan tambahan.
 lit_id,paper,tahun,framework,dimensi,jenis,definisi,contoh_atribut,halaman,kutipan_singkat
 L01,Berthon et al.,2005,EmpAt scale,Interest value,dimensi utama,"Daya tarik pekerjaan yang menarik, praktik kerja baru, dan pemanfaatan kreativitas karyawan",exciting work environment;novel work practices,13,"assesses the extent to which an individual is attracted to an employer that provides an exciting work environment"
 ```
-
-## Setelah disimpan
-Jalankan notebook 3, **langkah 1**. Notebook mengecek apakah setiap `kutipan_singkat` benar-benar ada di halaman paper yang disebut (status `ok` / `ada, beda halaman` / `TIDAK DITEMUKAN`). Baris yang tidak ditemukan perlu diperbaiki atau dibuang.
