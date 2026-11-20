@@ -110,7 +110,35 @@ td.tag span.need{background:var(--card-2);color:var(--ink-2)}
 .dot-ind{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
 .src-line{font-size:12.5px;color:var(--ink-2);background:var(--card);border-radius:12px;padding:9px 14px;margin-bottom:20px}
 .src-line b{color:var(--ink)}
-@media (max-width:1180px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3,.g21,.g2{grid-template-columns:1fr}}
+.detail-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
+.detail-hero h2{font-size:22px;margin:0 0 3px;letter-spacing:-.35px}
+.detail-hero p{margin:0;color:var(--ink-2);font-size:12.5px;max-width:760px}
+.tema-pick{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--muted)}
+.tema-pick select{font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;min-width:230px}
+.verdict{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.verdict .met{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.verdict .met>span{display:block;font-size:11.5px;color:var(--muted)}
+.verdict .met b{display:block;font-size:22px;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
+.verdict .met small{font-size:11px;color:var(--muted);font-weight:400}
+.verdict .chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:4px 11px;margin-top:6px}
+.impl p{margin:0;font-size:13px;line-height:1.55;color:var(--ink-2)}
+.impl .who{font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.sub-tbl td,.sub-tbl th{padding:9px 8px;font-size:12.5px}
+.sub-tbl th{text-align:left}
+.sub-tbl td.num,.sub-tbl th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sub-tbl .pbar{display:flex;align-items:center;gap:8px;min-width:120px}
+.sub-tbl .pbar i{display:block;height:8px;border-radius:4px;background:var(--blue)}
+.role{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.seg-call{margin-top:10px;font-size:12.5px;color:var(--ink-2);background:var(--card-2);border-radius:10px;padding:9px 12px}
+.ev-grp{margin-bottom:14px}
+.ev-grp h3{font-size:12.5px;margin:0 0 6px;color:var(--ink)}
+.ev-grp h3 span{font-weight:400;color:var(--muted)}
+.ev-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.quote-mini{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card-2)}
+.quote-mini b{display:block;font-size:11px;letter-spacing:.2px;margin-bottom:5px;color:var(--ink-2)}
+.quote-mini p{margin:0;font-size:12.5px;color:var(--ink-2);white-space:pre-line}
+.detail-foot{margin-top:8px;font-size:12px;color:var(--muted)}
+@media (max-width:1180px){.verdict{grid-template-columns:repeat(3,minmax(0,1fr))}.ev-list{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3,.g21,.g2{grid-template-columns:1fr}}
 @media (max-width:820px){.app{grid-template-columns:1fr;padding:12px}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.logo{margin:0 10px 0 4px}.side small,.side-note{display:none}.nav{width:auto}.g4{grid-template-columns:1fr}}
 </style>
 </head>
@@ -123,6 +151,7 @@ td.tag span.need{background:var(--card-2);color:var(--ink-2)}
     <button class="nav" data-page="p2"><span class="ic">☰</span>Detail untuk HR</button>
     <small style="margin-top:10px">EVP · Interview</small>
     <button class="nav" data-page="p3"><span class="ic">✦</span>Ringkasan EVP</button>
+    <button class="nav" data-page="p4"><span class="ic">⌕</span>Detail EVP</button>
     <div class="side-note" id="noteEvp" hidden>
       <b>Catatan data EVP</b>
       <ul>
@@ -266,6 +295,37 @@ td.tag span.need{background:var(--card-2);color:var(--ink-2)}
         <div class="tbl-wrap"><table><thead><tr><th style="width:58%">Kutipan</th><th>Tema</th><th>Segmen</th></tr></thead><tbody id="eQuotes"></tbody></table></div>
       </div>
     </section>
+
+    <!-- ============ PAGE 4: DETAIL EVP ============ -->
+    <section class="page" id="p4" hidden>
+      <div class="detail-hero">
+        <div><h2 id="edTitle"></h2><p id="edDefinition"></p></div>
+        <label class="tema-pick">Tema<select id="edTema"></select></label>
+      </div>
+
+      <div class="card verdict" id="edVerdict"></div>
+
+      <div class="grid g21" style="margin-top:20px">
+        <div class="card">
+          <div class="card-h"><div><h2>Sub-tema: apa yang kuat, apa yang perlu diperbaiki</h2>
+            <p>Diurutkan dari Prioritas ke Kuat, lalu dari yang paling banyak disebut. Peran memakai benchmark tim yang sama dengan ringkasan.</p></div></div>
+          <div class="tbl-wrap"><table class="sub-tbl" id="edSubTbl"></table></div>
+          <div class="detail-foot" id="edSubFoot"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><div><h2>Apakah masalahnya di segmen tertentu?</h2>
+            <p>Rasio Pain tema ini per segmen, dibanding rata-rata tema</p></div></div>
+          <div class="chart" id="edSegment"></div>
+          <div class="seg-call" id="edSegCall"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px">
+        <div class="card-h"><div><h2>Suara peserta per sub-tema</h2>
+          <p>Kutipan terpilih sebagai bukti. Label hanya segmen, tanpa nama atau jabatan</p></div></div>
+        <div id="edEvidence"></div>
+      </div>
+    </section>
   </main>
 </div>
 <div class="tip" id="tip"></div>
@@ -312,6 +372,7 @@ fEl.addEventListener('change', e => {
 });
 document.getElementById('reset').onclick = () => {
   if (page === 'p3') return window.EVPreset && window.EVPreset();
+  if (page === 'p4') return window.EVPDetailReset && window.EVPDetailReset();
   FILTERS.forEach(([k]) => state[k] = 'all'); fEl.querySelectorAll('select').forEach(s => s.value = 'all');
   srcByPage[page] = SRC_DEFAULT[page]; state.sumber = srcByPage[page]; srcSel().value = state.sumber;
   render();
@@ -790,11 +851,13 @@ document.querySelectorAll('.nav').forEach(b => b.onclick = () => {
     p1: 'Ringkasan Employee Opinion Survey<span>Apa kondisinya, apa yang diperbaiki dulu, dan di unit mana</span>',
     p2: 'Detail untuk HR<span>Siapa yang engaged dan siapa yang berisiko keluar, di unit mana, apa bedanya, dan apa kata mereka</span>',
     p3: 'Ringkasan Employee Value Proposition<span>Apa yang membuat talenta kita bergabung &amp; bertahan, apa yang membuat mereka tidak betah, dan apa yang harus dilakukan</span>',
+    p4: 'Detail EVP<span>Turunkan satu tema EVP menjadi sub-tema, segmen, dan bukti kutipan</span>',
   }[page];
-  const evp = page === 'p3';
-  fEl.hidden = evp; document.getElementById('filtersEvp').hidden = !evp;
-  document.getElementById('noteEos').hidden = evp; document.getElementById('noteEvp').hidden = !evp;
+  const evp = page === 'p3' || page === 'p4';
+  fEl.hidden = evp; document.getElementById('filtersEvp').hidden = page !== 'p3';
+  document.getElementById('noteEos').hidden = evp; document.getElementById('noteEvp').hidden = page !== 'p3';
   render();
+  if (page === 'p4') window.EVPDetailRender && window.EVPDetailRender();
 });
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 120); });
 window.UI = { css, fmt, pct, esc, T, hbar, svgOpen, bindTip, W, empty, hbarChart };
@@ -1064,6 +1127,113 @@ function render() {
   renderHeat();
 }
 window.EVPrender = render;
+
+// ---------- DETAIL EVP: satu tema -> kenapa, siapa, seberapa penting, harus apa ----------
+const MIN_SUB_PESERTA = 8;      // sub-tema dengan peserta lebih sedikit tidak ditampilkan
+const SEG_MIN = 5;              // segmen dengan peserta lebih sedikit tidak ditampilkan (New Gen n=2)
+const SEG_GAP = 0.05;           // selisih Pain vs rata-rata tema yang dianggap menyimpang
+const ROLE = { 'Healthy / Strength': { lab:'Kuat', ord:2 }, 'Strength with Friction': { lab:'Ada gesekan', ord:1 }, 'Priority Improvement': { lab:'Prioritas', ord:0 } };
+const subIdx = Object.fromEntries(E.subtema.map((x, i) => [x.id, i]));
+const DROWS = E.rows.map(r => ({ no:r[0], segment:r[1], tipe:r[5], tema:r[6], kel:r[7], q:r[8], subs:r.slice(9).filter(x => x >= 0) }));
+const ALL_P = people(DROWS);
+let detailTheme = 0, rtDetail;
+
+const edSel = document.getElementById('edTema');
+edSel.innerHTML = DM.tema.map((t, i) => `<option value="${i}">${esc(t)}</option>`).join('');
+edSel.onchange = () => { detailTheme = +edSel.value; renderDetail(); };
+window.EVPDetailReset = () => { detailTheme = 0; edSel.value = '0'; renderDetail(); };
+
+const mix = rs => { const c = [0, 0, 0]; rs.forEach(r => c[r.tipe]++); const n = rs.length; return { c, n, gain:n ? c[0]/n : 0, pain:n ? c[1]/n : 0, need:n ? c[2]/n : 0 }; };
+
+function renderDetail() {
+  const name = DM.tema[detailTheme], rows = DROWS.filter(r => r.tema === detailTheme);
+  if (!rows.length) return;
+  const m = mix(rows), st = STATUS(m.gain, m.pain), P = people(rows);
+  const subs = renderSubTable(rows);
+  document.getElementById('edTitle').textContent = name;
+  document.getElementById('edDefinition').textContent = (E.legend[name]?.cakupan || '') + '.';
+  const stay = askCount('Alasan stay', GAIN), leave = askCount('Tidak betah', PAIN);
+  const met = (lab, val, color, sub) => `<div class="met"><span>${lab}</span><b${color ? ` style="color:${color}"` : ''}>${val}${sub ? ` <small>${sub}</small>` : ''}</b></div>`;
+  document.getElementById('edVerdict').innerHTML =
+    `<div class="met"><span>Status tema</span><span class="chip" style="background:${st.bg};color:${st.ink}">${st.lab}</span></div>`
+    + met('Gain', pct(m.gain, 0), 'var(--blue)') + met('Pain', pct(m.pain, 0), 'var(--orange)') + met('Need', pct(m.need, 0))
+    + met('Peserta menyebut', P, '', `dari ${ALL_P} · ${pct(P / ALL_P, 0)}`)
+    + met('Alasan bertahan', stay.n, '', `dari ${stay.N} peserta`)
+    + met('Alasan tidak betah', leave.n, '', `dari ${leave.N} peserta`);
+  renderSegment(rows, m);
+  renderEvidence(rows, subs);
+}
+
+// Peserta yang menyebut tema ini pada pertanyaan alasan stay (Gain) / tidak betah (Pain), dari yang ditanya
+function askCount(kelName, tipe) {
+  const base = DROWS.filter(r => r.kel === KEL[kelName]);
+  return { N:people(base), n:people(base.filter(r => r.tema === detailTheme && r.tipe === tipe)) };
+}
+
+function renderSubTable(rows) {
+  const name = DM.tema[detailTheme], ids = (E.detailMap || {})[name] || [];
+  const all = ids.map(id => {
+    const rs = rows.filter(r => r.subs.includes(subIdx[id])), mm = mix(rs), st = STATUS(mm.gain, mm.pain);
+    return { id, name:E.subtema[subIdx[id]].name, P:people(rs), ...mm, st, role:ROLE[st.lab] };
+  });
+  const shown = all.filter(x => x.P >= MIN_SUB_PESERTA).sort((a, b) => a.role.ord - b.role.ord || b.P - a.P);
+  const maxP = Math.max(...shown.map(x => x.P), 1);
+  const tint = (v, rgb, top) => `background:rgba(${rgb},${Math.min(.28, v / top * .28).toFixed(2)})`;
+  document.getElementById('edSubTbl').innerHTML = `<thead><tr><th>Sub-tema</th><th>Peserta</th><th class="num">Gain</th><th class="num">Pain</th><th class="num">Need</th><th>Peran</th></tr></thead><tbody>`
+    + shown.map(x => `<tr><td>${esc(x.name)}</td>
+      <td><div class="pbar"><i style="width:${x.P / maxP * 70}px"></i><span>${x.P} · ${pct(x.P / ALL_P, 0)}</span></div></td>
+      <td class="num" style="${tint(x.gain, '42,120,214', 1)}">${pct(x.gain, 0)}</td>
+      <td class="num" style="${tint(x.pain, '232,92,60', .6)}">${pct(x.pain, 0)}</td>
+      <td class="num">${pct(x.need, 0)}</td>
+      <td><span class="role" style="background:${x.st.bg};color:${x.st.ink}">${x.role.lab}</span></td></tr>`).join('') + '</tbody>';
+  const hid = all.filter(x => x.P < MIN_SUB_PESERTA);
+  document.getElementById('edSubFoot').textContent = `Peserta = jumlah peserta yang menyebut sub-tema (dari ${ALL_P}). Kuat: Gain ≥ 60% dan Pain ≤ 20% · Ada gesekan: Gain ≥ 60%, Pain 20–30% · Prioritas: Gain < 60% atau Pain > 30%.`
+    + (hid.length ? ` ${hid.length} sub-tema tidak ditampilkan karena disebut < ${MIN_SUB_PESERTA} peserta (${hid.map(x => x.name).join(', ')}).` : '');
+  return shown;
+}
+
+function renderSegment(rows, tm) {
+  const id = 'edSegment', w = W(id);
+  const segs = [0, 2, 3].map(i => ({ i, name:DM.segShort[i], rs:rows.filter(r => r.segment === i) }))
+    .map(g => ({ ...g, P:people(g.rs), ...mix(g.rs) })).filter(g => g.P >= SEG_MIN);
+  const labW = Math.min(120, w * .34), rowH = 44, bh = 20, top = 24, max = Math.max(.6, ...segs.map(g => g.pain), tm.pain) * 1.1;
+  const x0 = labW, span = w - labW - 44, sx = v => x0 + v / max * span, h = top + segs.length * rowH + 6;
+  let s = svgOpen(w, h);
+  segs.forEach((g, k) => {
+    const y = top + k * rowH, hi = g.pain - tm.pain >= SEG_GAP;
+    s += T(labW - 8, y + bh / 2 - 6, g.name, { anchor:'end', fill:css('--ink'), size:11.5, weight:600 });
+    s += T(labW - 8, y + bh / 2 + 8, `n=${g.P} peserta`, { anchor:'end', size:10 });
+    s += `<rect x="${x0}" y="${y}" width="${Math.max(2, sx(g.pain) - x0)}" height="${bh}" rx="3" fill="${hi ? css('--orange') : '#e9b4a4'}" data-tip="${esc(`<b>${g.name}</b>Pain ${pct(g.pain, 0)} dari ${g.n} coding<br>${g.P} peserta`)}"/>`;
+    s += T(Math.max(sx(g.pain), sx(tm.pain)) + 6, y + bh / 2, pct(g.pain, 0), { fill:css('--ink'), size:11.5, weight:700 });
+  });
+  const ax = sx(tm.pain);
+  s += `<line x1="${ax}" x2="${ax}" y1="${top - 6}" y2="${h - 2}" stroke="${css('--ink')}" stroke-dasharray="4 3"/>`;
+  s += T(ax, 9, `Rata-rata tema ${pct(tm.pain, 0)}`, { anchor:'middle', size:10.5, weight:600 });
+  s += '</svg>';
+  const el = document.getElementById(id); el.innerHTML = s; bindTip(el);
+  const dev = segs.map(g => ({ g, d:g.pain - tm.pain })).filter(x => Math.abs(x.d) >= SEG_GAP).sort((a, b) => b.d - a.d);
+  const gap = x => `${esc(x.g.name)} (${pct(x.g.pain, 0)}, ${Math.abs(Math.round(x.d * 100))} poin ${x.d > 0 ? 'di atas' : 'di bawah'} rata-rata)`;
+  document.getElementById('edSegCall').innerHTML = dev.length
+    ? `<b>Menyimpang:</b> ${dev.map(gap).join('; ')}. Segmen lain mendekati rata-rata.`
+    : `<b>Merata:</b> tidak ada segmen yang menyimpang ≥ ${Math.round(SEG_GAP * 100)} poin dari rata-rata. Masalah (atau kekuatannya) bersifat lintas segmen, bukan milik satu kelompok. New Gen (n=2) tidak ditampilkan.`;
+}
+
+function renderEvidence(rows, subs) {
+  const name = DM.tema[detailTheme], lab = ['Gain', 'Pain', 'Need'];
+  const html = subs.map(x => {
+    const qs = (E.pilihan || []).filter(p => p[0] === name && p[1] === x.id).map(p => p[2]);
+    if (!qs.length) return '';
+    return `<div class="ev-grp"><h3>${esc(x.name)} <span>· ${x.role.lab}</span></h3><div class="ev-list">` + qs.map(q => {
+      const r = rows.find(r => r.q === q && r.subs.includes(subIdx[x.id])) || rows.find(r => r.q === q) || {};
+      return `<div class="quote-mini"><b>${lab[r.tipe] ?? ''} · ${esc(DM.segShort[r.segment] || '')}</b><p>“${esc(E.quotes[q])}”</p></div>`;
+    }).join('') + '</div></div>';
+  }).join('');
+  document.getElementById('edEvidence').innerHTML = html || '<div class="empty">Belum ada kutipan terpilih</div>';
+}
+
+window.EVPDetailRender = renderDetail;
+addEventListener('resize', () => { clearTimeout(rtDetail); rtDetail = setTimeout(() => { if (page === 'p4') renderDetail(); }, 120); });
+
 })();
 </script>
 </body>

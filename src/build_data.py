@@ -232,20 +232,74 @@ quotes = (
 )
 idx = lambda k, v: EVP_ORDER[k].index(v) if pd.notna(v) else -1
 
+# Gabungkan coding sub-topik untuk drill-down detail EVP.
+SUBTOPIK_DIR = ROOT / "data" / "llm_output"
+subtopik_parts = [
+    pd.read_csv(SUBTOPIK_DIR / f"subtopik_kutipan_batch{i}.csv")
+    for i in range(1, 5)
+]
+subtopik = pd.concat(subtopik_parts, ignore_index=True)
+
+subtema_master = pd.read_csv(SUBTOPIK_DIR / "subtema_master.csv")
+subtema_defs = {}
+subtopik_to_subtema = {}
+for r in subtema_master.itertuples():
+    subtema_defs[r.subtema_id] = {
+        "name": r.subtema,
+        "definition": r.definisi,
+    }
+    for member in str(r.anggota_subtopik).split(";"):
+        subtopik_to_subtema[member.strip().lower()] = r.subtema_id
+
+# [kutipan_id, subtopik] dapat memiliki >1 baris; semua coding pada kutipan
+# diwariskan ke row EVP sehingga filter detail mengikuti segmen/divisi/tipe.
+subtopik_lookup = subtopik.merge(
+    subtema_master[["subtema_id", "anggota_subtopik"]],
+    how="cross",
+)
+subtopik_lookup = subtopik_lookup[
+    subtopik_lookup.apply(
+        lambda r: r.subtopik.lower().strip() in [
+            x.strip().lower()
+            for x in str(r.anggota_subtopik).split(";")
+        ],
+        axis=1,
+    )
+][["kutipan_id", "subtopik", "subtema_id"]].drop_duplicates()
+
+subtema_by_quote = (
+    subtopik_lookup.groupby("kutipan_id", sort=False)["subtema_id"]
+    .apply(list)
+    .to_dict()
+)
+SUBTEMA_ORDER = subtema_master["subtema_id"].tolist()
+
 evp_rows = [
-    [
-        int(r.no),
-        idx("segment", r.segment),
-        idx("divisi", r.divisi),
-        idx("gen", r.gen),
-        idx("lama", r.lama),
-        idx("tipe", r.tipe),
-        idx("tema", r.tema),
-        idx("kelompok", r.kelompok_pertanyaan),
-        int(r.kutipan_id) - 1,
-    ]
+    (
+        [
+            int(r.no),
+            idx("segment", r.segment),
+            idx("divisi", r.divisi),
+            idx("gen", r.gen),
+            idx("lama", r.lama),
+            idx("tipe", r.tipe),
+            idx("tema", r.tema),
+            idx("kelompok", r.kelompok_pertanyaan),
+            int(r.kutipan_id) - 1,
+        ]
+        + [
+            SUBTEMA_ORDER.index(s)
+            for s in subtema_by_quote.get(r.kutipan_id, [])
+        ]
+    )
     for r in evp.itertuples()
 ]
+
+# Konten tulisan tangan halaman Detail EVP (juga dipakai sebagai tabel lookup di Looker Studio).
+CURATED = ROOT / "data" / "curated"
+narasi = pd.read_csv(CURATED / "evp_narasi.csv").set_index("tema")
+tema_subtema = pd.read_csv(CURATED / "evp_tema_subtema.csv")
+kutipan_terpilih = pd.read_csv(CURATED / "evp_kutipan_terpilih.csv")
 
 evp_data = {
     "dims": {
@@ -256,7 +310,31 @@ evp_data = {
     "segTarget": SEG_TARGET,
     "legend": LEGEND,
     "quotes": quotes.tolist(),
-    # [no, segment, divisi, gen, lama, tipe, tema, kelompok, kutipan_idx]  (-1 = tidak ada data)
+    "subtema": [
+        {
+            "id": r.subtema_id,
+            "name": r.subtema,
+            "definition": r.definisi,
+        }
+        for r in subtema_master.itertuples()
+    ],
+    "narasi": {
+        t: {
+            "kesimpulan": r.kesimpulan,
+            "pimpinan": r.implikasi_pimpinan,
+            "hr": r.tindak_lanjut_hr,
+        }
+        for t, r in narasi.iterrows()
+    },
+    "detailMap": {
+        t: g["subtema_id"].tolist() for t, g in tema_subtema.groupby("tema", sort=False)
+    },
+    # [tema, subtema_id, kutipan_idx]
+    "pilihan": [
+        [r.tema, r.subtema_id, int(r.kutipan_id) - 1]
+        for r in kutipan_terpilih.itertuples()
+    ],
+    # [no, segment, divisi, gen, lama, tipe, tema, kelompok, kutipan_idx, subtema...]
     "rows": evp_rows,
     "meta": {"target": sum(SEG_TARGET), "source": "data/processed/evp_clean.csv"},
 }
