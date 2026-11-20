@@ -46,6 +46,19 @@ Aturan data yang perlu diketahui:
 2. Buka lookerstudio.google.com → **Create → Report** → pilih konektor **Google Sheets** → pilih sheet tadi → **Add**.
 3. Di **Edit data source**, ubah tipe `coding_id` dan `no` menjadi **Text**. Kalau tetap Number, Looker akan menjumlahkannya.
 
+### Kalau laporan sudah memakai `evp_clean.csv` (halaman ringkasan)
+
+Jangan mengganti data source yang lama. `evp_looker.csv` punya 1.389 baris (coding dengan dua sub-tema muncul dua kali) sedangkan `evp_clean.csv` 1.121 baris, sehingga chart ringkasan yang memakai Record Count akan berubah angkanya. Tambahkan data source kedua khusus halaman Detail:
+
+1. Di laporan yang sudah ada: **Resource → Manage added data sources → Add a data source** → Google Sheets → pilih sheet `evp_looker` → beri nama, misalnya "EVP Detail".
+2. Lakukan langkah 3 di atas (ubah tipe ke Text) dan buat calculated field di section 2 **pada data source baru ini saja**.
+3. Tambah halaman baru untuk Detail. Pada setiap komponen dan kontrol tema di halaman itu, pastikan **Data source** di panel Setup adalah "EVP Detail". Komponen baru sering otomatis memakai data source terakhir yang dipakai.
+4. Halaman ringkasan tetap memakai `evp_clean` dan tidak berubah.
+
+Kontrol tema hanya memfilter komponen yang memakai data source yang sama, jadi kontrol di halaman Detail harus berasal dari "EVP Detail". Kalau kelak ingin satu data source untuk semua halaman, semua metrik di ringkasan perlu diubah menjadi `COUNT_DISTINCT(coding_id)`.
+
+`evp_clean.csv` memuat nama dan NIP. Pastikan kolom itu tidak dipakai di chart dan tidak terlihat oleh pembaca laporan.
+
 ## 2. Buat calculated field
 
 Di data source, pilih **Add a field**. Pakai rumus lengkap (tidak merujuk field kalkulasi lain) supaya aman.
